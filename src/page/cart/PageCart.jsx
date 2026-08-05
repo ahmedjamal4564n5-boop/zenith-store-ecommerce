@@ -1,64 +1,109 @@
 import React, { useContext } from "react";
-import "./pageCart.css";
 import { CartContext } from "../../componet/context/CartContext";
-import { FaPlus, FaMinus } from "react-icons/fa6";
-import { FaTrashCan } from "react-icons/fa6";
-import { Link } from "react-router";
 import Footer from "../../componet/footer/Footer";
-function PageCart() {
 
-  
-  const { cartproved,ransertQuality ,ransertQualityMinus ,deletClick} = useContext(CartContext);
-  const total = cartproved.reduce((acc, item) => acc + item.price*item.quality, 0);
+import CartItem from "./components/CartItem";
+import OrderSummary from "./components/OrderSummary";
+
+function PageCart() {
+  const {
+    cartproved,
+    ransertQuality,
+    ransertQualityMinus,
+    deletClick,
+  } = useContext(CartContext);
+
+  const subtotal = cartproved.reduce(
+    (acc, item) => acc + item.price * item.quality,
+    0
+  );
+
+  const shipping = subtotal >= 50 ? 0 : 10;
+
+  const discount = subtotal >= 200 ? subtotal * 0.1 : 0;
+
+  const total = subtotal + shipping - discount;
+
   return (
-    <div className="pagcart">
-    <div className="page-cart">
-      <div className="cart">
-        <h1>Order Summary</h1>
-        <div className="items">
-          {cartproved.length === 0  ? (
-            <p className="undfin">Not Cart Naw</p>
-          ) : (
-            cartproved.map((item, index) => (
-              <div className="item_cart" key={index}>
-                <div className="img_cart">
-                  <img src={item.images?.[0]} alt="" />
-                  <div className="conent">
-                    <h4>{item.title}</h4>
-                    <p>${(item.price * item.quality).toFixed(2)}</p>
-                    <div className="content">
-                      <button onClick={()=> ransertQualityMinus(item.id)}>
-                        <FaMinus />
-                      </button>
-                      <p>{item.quality}</p>
-                      <button onClick={() => ransertQuality(item.id)}>
-                        <FaPlus />
-                      </button>
-                    </div>
-                  </div>
-                  <div className="btn-dalet">
-                    <button onClick={() => deletClick(item.id)}>
-                      <FaTrashCan />
-                    </button>
-                  </div>
+    <>
+      <section className="bg-[#F8FAFC] py-10 min-h-screen">
+        <div className="container mx-auto px-4">
+
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+            {/* المنتجات */}
+            <div className="xl:col-span-2">
+
+              <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+
+                <div className="flex items-center justify-between mb-8">
+
+                  <h2 className="text-2xl font-bold text-[#071426]">
+                    Shopping Cart
+                  </h2>
+
+                  <span className="text-gray-500">
+                    {cartproved.length} Items
+                  </span>
+
                 </div>
+
+                {cartproved.length === 0 ? (
+                  <div className="py-24 text-center">
+
+                    <img
+                      src="/empty-cart.svg"
+                      alt=""
+                      className="w-52 mx-auto mb-6"
+                    />
+
+                    <h3 className="text-2xl font-bold text-[#071426]">
+                      Your cart is empty
+                    </h3>
+
+                    <p className="text-gray-500 mt-3">
+                      Looks like you haven't added anything yet.
+                    </p>
+
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+
+                    {cartproved.map((item) => (
+                      <CartItem
+                        key={item.id}
+                        item={item}
+                        increase={ransertQuality}
+                        decrease={ransertQualityMinus}
+                        remove={deletClick}
+                      />
+                    ))}
+
+                  </div>
+                )}
               </div>
-            ))
-          )}
-        </div>
-        <div className="botten">
-          <div className="totel">
-            <h2>Total:</h2>
-            <span>${total.toFixed(2)}</span>
+
+            </div>
+
+            {/* Order Summary */}
+            <div>
+
+              <OrderSummary
+                subtotal={subtotal}
+                shipping={shipping}
+                discount={discount}
+                total={total}
+              />
+
+            </div>
+
           </div>
-          <div className="btn-btn">
-            <Link to="/order" className="bo"><button>Place Order</button></Link>
-          </div>
+
         </div>
-      </div>
-    </div>
-    <Footer />
-    </div>
+      </section>
+
+      <Footer />
+    </>
   );
 }
 

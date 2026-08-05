@@ -8,7 +8,7 @@ function ProductDatelisLoding() {
         <div className="contaner">
           <div className="imge socet">
             <div className="text ">
-              <h5 className="textloding socet"></h5>
+              <h5 className="textloding socet "></h5>
               <h5 className="textloding socet"></h5>
               <h5 className="textloding socet"></h5>
               <h5 className="textloding socet"></h5>

@@ -1,73 +1,65 @@
-import React, { useContext } from "react";
-import "./checkout.css";
+import { useContext, useState } from "react";
 import { CartContext } from "../../componet/context/CartContext";
 import Footer from "../../componet/footer/Footer";
+import CheckoutForm from "./components/CheckoutForm";
+import OrderSummary from "./components/OrderSummary";
+
+
 
 function CheckOut() {
-  
   const { cartproved } = useContext(CartContext);
-    const total = cartproved.reduce((acc, item) => acc + item.price*item.quality, 0);
+
+  const [payment, setPayment] = useState("cash");
+
+  const subtotal = cartproved.reduce(
+    (acc, item) => acc + item.price * item.quality,
+    0
+  );
+
+  const shipping = subtotal > 50 ? 0 : 30;
+
+  const total = subtotal + shipping;
 
   return (
-    <div className="checkout">
-      <div className="contaner">
-        <div className="tit">
-          <h1>Checkout</h1>
-        </div>
-        <div className="bod">
-          <div className="bildeing">
-            <div className="head">
-              <h2>Billing address</h2>
-            </div>
-            <form action="">
-              <div className="us">
-                <div>
-                  {" "}
-                  <label for="frist">First name</label>
-                  <input type="text" id="frist" />
-                </div>
-                <div>
-                  <label for="list">list name</label>
-                  <input type="text" id="list" />
-                </div>
-              </div>
-              <label for="email">email</label>
-              <input type="email" id="email" placeholder="you@example.com"/>
-              <label for="address">address</label>
-              <input type="text" id="address" placeholder="1234 Main St"/>
-              <label for="address2">address 2</label>
-              <input type="text" id="address2" placeholder="Apartment or suite" />
-              <label for="number">number</label>
-              <input type="text" id="number" placeholder="01 xxxxxxxxx"/>
-              <label for="number2">number 2</label>
-              <input type="text" id="number2" placeholder="01 xxxxxxxxx"/>
-            </form>
-            <div className="btnck">
-              <button>Continue to checkout</button>
-            </div>
+    <>
+      <section className="bg-[#F8FAFC] min-h-screen py-12">
+
+        <div className="container mx-auto px-4">
+
+          <div className="mb-10 text-center">
+
+            <h1 className="text-4xl font-bold text-[#071426]">
+              Checkout
+            </h1>
+
+            <p className="mt-3 text-gray-500">
+              Complete your order securely
+            </p>
+
           </div>
-          <div className="Order-Summary">
-            <div className="ord">
-              <h2>Order Summary</h2>
-            </div>
-            <div className="Products">
-              <p>
-                Products <span>({cartproved.length})</span>
-              </p>
-            </div>
-            <div className="Products">
-              <p>Shipping </p>
-              <h4>$30</h4>
-            </div>
-            <div className="Products">
-              <h3>Total amount</h3>
-              <h4>${total.toFixed(2)}</h4>
-            </div>
+
+          <div className="grid gap-8 lg:grid-cols-3">
+
+            <CheckoutForm
+              payment={payment}
+              setPayment={setPayment}
+            />
+
+            <OrderSummary
+              subtotal={subtotal}
+              shipping={shipping}
+              total={total}
+              count={cartproved.length}
+            />
+
           </div>
+
         </div>
-      </div>
+
+      </section>
+
       <Footer />
-    </div>
+    </>
   );
 }
 

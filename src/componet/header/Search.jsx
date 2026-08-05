@@ -44,38 +44,52 @@ function Search() {
     setSuggseition([]);
   },[location]);
 
-  return (
-    <div className="Search">
-      <form onSubmit={handlSearchClick} className="formsSearch">
-        <input
-          type="text"
-          name="sarch"
-          id="sarch"
-          placeholder="Search For Products"
-          onChange={(e) => setSearchTerm(e.target.value)}
-          autoComplete="off"
-        />
-        <button>
-          {" "}
-          <FaSearch />{" "}
-        </button>
-      </form>
-      {suggseition.length > 0 ? (
-        <ul className="sugges">
-          {suggseition.map((item) => (
-            <Link to={`/products/${item.id}`}>
-              <li key={item.id}>
-                <img src={item.images[0]} alt={item.id} />{" "}
-                <span>{item.title}</span>
-              </li>
-            </Link>
-          ))}
-        </ul>
-      ) : (
-        ""
-      )}
-    </div>
-  );
+return (
+  <div className="relative w-full">
+    <form
+      onSubmit={handlSearchClick}
+      className="flex h-10 bg-white rounded-full shadow-md overflow-hidden "
+    >
+      <input
+        type="text"
+        placeholder="Search for products..."
+        className="flex-1 rounded-l-full px-6 outline-none text-[15px] bg-white  text-black"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+
+      <button
+        className="w-[70px] rounded-r-full bg-[#1E63F3] text-white flex items-center justify-center hover:bg-blue-700 duration-300"
+      >
+        <FaSearch />
+      </button>
+    </form>
+
+    {suggseition.length > 0 && (
+      <div className="absolute top-full mt-2 w-full bg-white rounded-xl shadow-2xl overflow-hidden z-50">
+
+        {suggseition.map((item) => (
+          <Link
+            key={item.id}
+            to={`/products/${item.id}`}
+          >
+            <div className="flex items-center gap-3 p-3 hover:bg-gray-100">
+
+              <img
+                src={item.thumbnail}
+                className="w-14 h-14 rounded-lg object-cover"
+              />
+
+              <span>{item.title}</span>
+
+            </div>
+          </Link>
+        ))}
+
+      </div>
+    )}
+  </div>
+);
 }
 
 export default Search;

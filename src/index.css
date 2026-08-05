@@ -1,77 +1,38 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+@import "tailwindcss";
+
 :root {
-  --main-color: #0090f0;
+  --main-color: #071528;
   --p-color: #7b7b7b;
   --bg-color: #f3f3f3;
   --withe-color: #fff;
   --color-hadeng: #253237;
   --border-color: #d6d6d6d5;
 }
-body {
-  background-color: #fff;
-  font-family: "Inter", sans-serif;
-}
-img {
-  width: 100%;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--color-hadeng);
-  font-family: "DM Sans", sans-serif;
-}
-span {
-  color: var(--main-color);
-}
-p {
-  color: var(--p-color);
-}
-input,
-button,
-select,
-textarea {
-  outline: none;
-  border: none;
-}
-a {
-  text-decoration: none;
-  color: var(--color-hadeng);
-}
-body .contaner {
-  width: 97%;
-  margin: 0 auto;
-  max-width: 1400px;
-}
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 5000;
-  background-color: var(--withe-color);
-}
-@media (min-width: 768px) {
-  .contaner {
-    width: 750px;
-  }
+
+
+.swiper-button-next::after,
+.swiper-button-prev::after{
+    font-size:18px;
+    font-weight:bold;
 }
 
-@media (min-width: 992px) {
-  .contaner {
-    width: 970px;
-  }
+.swiper-pagination-bullet{
+    width:10px;
+    height:10px;
+    background:#ffffff;
+    opacity:.6;
 }
-@media (min-width: 1200px) {
-  .contaner {
-    width: 1170px;
-  }
+
+.swiper-pagination-bullet-active{
+    width:28px;
+    border-radius:20px;
+    background:#F6B63E;
+}
+.contaner{
+    width:100%;
+    max-width:1450px;
+    margin:auto;
+    padding:0 20px;
 }

@@ -3,6 +3,12 @@ import Hearoslider from "../../componet/Hearoslider";
 import "./Home.css";
 import SlideProdect from "../../componet/slidePrudect/SlideProdect";
 import Footer from "../../componet/footer/Footer";
+import FeatureBar from "../../componet/slidePrudect/FeatureBar";
+import PromoCards from "../../componet/slidePrudect/PromoCards";
+import FlashSale from "../../componet/slidePrudect/FlashSale";
+import GamingBanner from "../../componet/slidePrudect/GamingBanner";
+import TopCategories from "../../componet/slidePrudect/TopCategories";
+import NewArrivals from "../../componet/slidePrudect/NewArrivals";
 const NavCatogre = [
   "smartphones",
   "mobile-accessories",
@@ -46,7 +52,12 @@ function Home() {
   return (
     <div>
       <Hearoslider />
-
+      <FeatureBar />
+      <PromoCards />
+      <FlashSale />
+      <GamingBanner />
+      <TopCategories />
+      <NewArrivals />
       {lodeing ? (
         <p>lodeing....</p>
       ) : (

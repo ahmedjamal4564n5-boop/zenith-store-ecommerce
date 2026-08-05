@@ -5,13 +5,16 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import PrivedContext from "./componet/context/CartContext.jsx";
+import AuthProvider from "./componet/context/AuthContext.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
+     <AuthProvider>
       <PrivedContext>
         <App />
       </PrivedContext>
+      </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
